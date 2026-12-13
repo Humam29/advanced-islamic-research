@@ -1,0 +1,21 @@
+name: advanced_islamic_research
+description: Advanced Islamic Research System - offline-first
+publish_to: 'none'
+version: 0.2.1+3
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  sqflite: ^2.4.2
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  file_picker: ^8.1.7
+  pdfx: ^2.9.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true
