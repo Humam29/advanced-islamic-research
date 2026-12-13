@@ -38,7 +38,39 @@ class _Dashboard extends StatelessWidget { @override Widget build(BuildContext c
 class _Books extends StatefulWidget { @override State<_Books> createState()=>_BooksState();}
 class _BooksState extends State<_Books>{
  Future<void> add()async{final t=TextEditingController(),a=TextEditingController();final ok=await showDialog<bool>(context:context,builder:(c)=>AlertDialog(title:const Text('Tambah Kitab'),content:Column(mainAxisSize:MainAxisSize.min,children:[TextField(controller:t,decoration:const InputDecoration(labelText:'Nama kitab')),TextField(controller:a,decoration:const InputDecoration(labelText:'Pengarang'))]),actions:[TextButton(onPressed:()=>Navigator.pop(c,false),child:const Text('Batal')),FilledButton(onPressed:()=>Navigator.pop(c,true),child:const Text('Simpan'))]));if(ok==true&&t.text.trim().isNotEmpty){await PdfStore.db.insert('books',{'title':t.text.trim(),'author':a.text.trim()});setState((){});}t.dispose();a.dispose();}
- @override Widget build(BuildContext c)=>FutureBuilder<List<Map<String,Object?>>>(future:PdfStore.db.query('books',orderBy:'id DESC'),builder:(c,s)=>Column(children:[Padding(padding:const EdgeInsets.all(12),child:Row(children:[Text('${s.data?.length??0} RECORDS'),const Spacer(),FilledButton.icon(onPressed:add,icon:const Icon(Icons.add),label:const Text('Tambah'))])),Expanded(child:ListView(children:(s.data??[]).map((b)=>Card(child:ListTile(leading:const Icon(Icons.menu_book,color:navy),title:Text(b['title'] as String),subtitle:Text(b['author'] as String))).toList()))]));}
+ @override
+ Widget build(BuildContext c) => FutureBuilder<List<Map<String, Object?>>>(
+   future: PdfStore.db.query('books', orderBy: 'id DESC'),
+   builder: (c, s) {
+     final books = s.data ?? <Map<String, Object?>>[];
+     return Column(children: [
+       Padding(
+         padding: const EdgeInsets.all(12),
+         child: Row(children: [
+           Text('${books.length} RECORDS'),
+           const Spacer(),
+           FilledButton.icon(
+             onPressed: add,
+             icon: const Icon(Icons.add),
+             label: const Text('Tambah'),
+           ),
+         ]),
+       ),
+       Expanded(
+         child: ListView(
+           children: books.map((b) => Card(
+             child: ListTile(
+               leading: const Icon(Icons.menu_book, color: navy),
+               title: Text(b['title'] as String),
+               subtitle: Text(b['author'] as String),
+             ),
+           )).toList(),
+         ),
+       ),
+     ]);
+   },
+ );
+}
 class _Search extends StatelessWidget {@override Widget build(BuildContext c)=>const Center(child:Text('Pencarian koleksi lokal'));}
 class _Notes extends StatelessWidget {@override Widget build(BuildContext c)=>const Center(child:Text('Ruang catatan penelitian'));}
 class _Settings extends StatelessWidget {@override Widget build(BuildContext c)=>const Center(child:Text('AIRS · Offline-first · SQLite'));}
