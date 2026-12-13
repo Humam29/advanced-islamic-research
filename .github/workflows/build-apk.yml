@@ -1,0 +1,32 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract application
+        run: |
+          unzip -o advanced_islamic_research_mvp_0_1_0.zip -d unpacked
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Build APK
+        working-directory: unpacked/advanced_islamic_research
+        run: |
+          flutter create --platforms=android .
+          flutter pub get
+          flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: advanced-islamic-research-apk
+          path: unpacked/advanced_islamic_research/build/app/outputs/flutter-apk/app-release.apk
